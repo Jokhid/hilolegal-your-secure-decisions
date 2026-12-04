@@ -9,6 +9,8 @@ import { trackEvent } from "@/lib/analytics";
 import { blogPosts } from "@/lib/blogPosts";
 import { useDialogA11y } from "@/lib/useDialogA11y";
 import { ConsentMap } from "@/components/ConsentMap";
+import { GoogleReviews } from "@/components/GoogleReviews";
+import { googleReviewsFor } from "@/lib/googleReviews";
 
 export const Route = createFileRoute("/administracion-fincas/")({
   head: () => ({
@@ -240,6 +242,17 @@ function AdministracionFincasPage() {
         <CuatroNecesidades />
         <Filosofia />
         <AmbitoGeografico />
+        <GoogleReviews
+          reviews={googleReviewsFor("fincas")}
+          heading={
+            <>
+              <Curtain>
+                <span className="jch-accent jch-italic">Lo que dicen</span>
+              </Curtain>{" "}
+              <Curtain delay={0.1}>nuestras comunidades</Curtain>
+            </>
+          }
+        />
         <CtaFinal />
         <ContenidoAutoridad />
         <FAQ />

@@ -9,6 +9,8 @@ import { trackEvent } from "@/lib/analytics";
 import { blogPosts } from "@/lib/blogPosts";
 import { useDialogA11y } from "@/lib/useDialogA11y";
 import { ConsentMap } from "@/components/ConsentMap";
+import { GoogleReviews } from "@/components/GoogleReviews";
+import { googleReviewsFor } from "@/lib/googleReviews";
 const banner3Asset = { url: "/9.webp" };
 
 export const Route = createFileRoute("/veronica")({
@@ -105,18 +107,6 @@ export const Route = createFileRoute("/veronica")({
                 "@type": "Offer",
                 itemOffered: { "@type": "Service", name: s.title },
               })),
-              review: testimonials.map((t) => ({
-                "@type": "Review",
-                author: { "@type": "Person", name: t.name },
-                reviewRating: { "@type": "Rating", ratingValue: t.rating, bestRating: 5 },
-                reviewBody: t.text,
-              })),
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: testimonials.reduce((sum, t) => sum + t.rating, 0) / testimonials.length,
-                reviewCount: testimonials.length,
-                bestRating: 5,
-              },
             },
             {
               "@type": "BreadcrumbList",
@@ -293,7 +283,17 @@ function Index() {
         <Method />
         <About />
         <HiloLegal />
-        <Testimonials />
+        <GoogleReviews
+          reviews={googleReviewsFor("legal")}
+          heading={
+            <>
+              <Curtain>
+                <span className="jch-accent jch-italic">Lo que dicen</span>
+              </Curtain>{" "}
+              <Curtain delay={0.1}>mis clientes</Curtain>
+            </>
+          }
+        />
         <ContenidoAutoridad />
         <FAQ />
         <Contact />
@@ -869,55 +869,6 @@ function HiloLegal() {
               </div>
             </div>
           </FadeUp>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// Reseñas reales de Google (My Business), pasadas directamente por el
-// cliente — no generadas ni parafraseadas. La primera está en valenciano,
-// tal como la dejó quien la escribió.
-const testimonials = [
-  {
-    name: "Cristian Llopis",
-    rating: 5,
-    text: "Vaig contactar amb ella arran d'un accident de trànsit amb un vehicle d'empresa. Des del primer moment, el tracte va ser molt proper. Ens va atendre ràpidament i de seguida ens va explicar com havíem de procedir davant la situació plantejada. Verònica ha estat molt professional, sempre atenta i disposada a explicar tot el procés, tant per telèfon com en persona, així com a gestionar el tràmit i la resolució del cas.",
-  },
-  {
-    name: "SRG",
-    rating: 5,
-    text: "Muy contenta con el trato recibido y del resultado de su trabajo. La defensa que hizo Verónica en mi caso fue increíble. Gracias por todo.",
-  },
-];
-
-function Testimonials() {
-  return (
-    <section id="testimonios" className="py-[100px]">
-      <div className="max-w-[1200px] mx-auto px-6">
-        <div className="mb-20 max-w-3xl space-y-4">
-          <span className="text-[var(--jch-accent-ink)] font-bold text-xs uppercase tracking-widest">Reseñas verificadas en Google</span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
-            <Curtain><span className="jch-accent jch-italic">Lo que dicen</span> quienes ya han <span className="md:whitespace-nowrap">trabajado conmigo</span></Curtain>
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {testimonials.map((t, i) => (
-            <FadeUp key={t.name} delay={i * 0.1}>
-              <article className="relative h-full border border-[var(--jch-line)] p-10 hover:border-[#C5A566] transition-colors">
-                <div className="flex gap-1 mb-6" aria-label={`${t.rating} de 5 estrellas`}>
-                  {Array.from({ length: t.rating }).map((_, idx) => (
-                    <span key={idx} aria-hidden="true" className="text-[var(--jch-accent-ink)]">★</span>
-                  ))}
-                </div>
-                <p className="text-[var(--jch-muted)] leading-relaxed">{t.text}</p>
-                <div className="mt-8 pt-6 border-t border-[var(--jch-line)]">
-                  <p className="font-bold text-[var(--jch-ink)]">{t.name}</p>
-                  <p className="text-xs text-[var(--jch-dim)] mt-1">Reseña de Google</p>
-                </div>
-              </article>
-            </FadeUp>
-          ))}
         </div>
       </div>
     </section>

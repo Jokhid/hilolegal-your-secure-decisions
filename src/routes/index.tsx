@@ -10,6 +10,8 @@ import { blogPosts, topicOf } from "@/lib/blogPosts";
 import { trackEvent } from "@/lib/analytics";
 import { useDialogA11y } from "@/lib/useDialogA11y";
 import { ConsentMap } from "@/components/ConsentMap";
+import { GoogleReviews } from "@/components/GoogleReviews";
+import { googleReviews } from "@/lib/googleReviews";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -380,6 +382,17 @@ function Index() {
         <Positioning />
         <Professionals />
         <Method />
+        <GoogleReviews
+          reviews={googleReviews}
+          heading={
+            <>
+              <Curtain>
+                <span className="jch-accent jch-italic">Lo que dicen</span>
+              </Curtain>{" "}
+              <Curtain delay={0.1}>nuestros clientes</Curtain>
+            </>
+          }
+        />
         <Tools />
         <Content />
         <FAQHome />
