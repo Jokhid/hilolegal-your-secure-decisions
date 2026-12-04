@@ -167,10 +167,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','${GTM_ID}');`;
 
 export const GA4_ID = "G-PEFQ1L13G2";
+
+// Tráfico interno (el equipo, pruebas, vistas previas): se marca con el
+// parámetro traffic_type=internal, que es el que lee el filtro de datos
+// "Tráfico interno" de GA4. Se activa en un dispositivo abriendo una vez
+// hilolegal.es/?interno=1 (y se quita con ?interno=0); ver Analytics.tsx.
+// También se marcan localhost y las vistas previas de Vercel.
+export const INTERNAL_FLAG_KEY = "hilolegal_interno";
 export const GA4_INLINE_SCRIPT = `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${GA4_ID}');`;
+(function () {
+  var cfg = {};
+  var h = location.hostname;
+  var internal = h === 'localhost' || h === '127.0.0.1' || /\\.vercel\\.app$/.test(h);
+  try { internal = internal || localStorage.getItem('${INTERNAL_FLAG_KEY}') === '1'; } catch (e) {}
+  if (internal) cfg.traffic_type = 'internal';
+  gtag('config', '${GA4_ID}', cfg);
+})();`;
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
