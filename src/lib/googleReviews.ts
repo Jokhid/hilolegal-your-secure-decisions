@@ -29,9 +29,10 @@ export type GoogleReview = {
 // Abre la ficha de HiloLegal en Google Maps (CID de la ficha, no cambia).
 export const GOOGLE_PROFILE_URL = "https://maps.google.com/?cid=16429618587135050228";
 
-// Enlace para dejar una opinión (el de "Pedir opiniones" de la ficha, tipo
-// https://g.page/r/…/review). Mientras esté vacío no se muestra el botón.
-export const GOOGLE_WRITE_REVIEW_URL = "";
+// Enlace para dejar una opinión: el de "Pedir opiniones" de la ficha de
+// Google (lleva dentro el identificador de la ficha de HiloLegal). Es el mismo
+// que lleva el QR de opiniones. Si se vacía, no se muestra el botón.
+export const GOOGLE_WRITE_REVIEW_URL = "https://g.page/r/CfQBV6EOuwHkEAE/review";
 
 export const googleReviews: GoogleReview[] = [
   {
