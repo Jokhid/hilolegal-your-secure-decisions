@@ -3325,6 +3325,15 @@ main > section:first-child > div > .group {
 
 .hero-phone--center { align-items: center; text-align: center; }
 
+/* Botón de llamar junto al principal en el héroe de /veronica. */
+.veronica-hero-call { color: #C5A566; }
+.veronica-hero-call:hover { background-color: #C5A566; color: #000000; }
+/* El titular de /veronica es una frase entera: en móvil, más pequeño para que
+   no pase de 4 líneas y el botón no quede tan abajo. */
+@media (max-width: 767px) {
+  .veronica-original .hero-bg-section h1 { font-size: clamp(1.85rem, 8.6vw, 2.5rem) !important; }
+}
+
 /* Bajo la frase del héroe de José Carlos: lo gratuito y cómo cobra. */
 .hero-note {
   margin: 1.5rem 0 0;

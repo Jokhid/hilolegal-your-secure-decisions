@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { whatsappUrl } from "@/lib/contact";
-import { FormPromise, FormSuccessText, HeaderPhone, HeroPhoneLine } from "@/components/ContactBits";
+import { PHONE_DAYS, PHONE_HOURS, PHONE_HREF, whatsappUrl } from "@/lib/contact";
+import { FormPromise, FormSuccessText, HeaderPhone } from "@/components/ContactBits";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { useRef, useState } from "react";
@@ -162,10 +162,12 @@ const method = [
 ];
 
 const faqs = [
-  { q: "¿Qué tipo de asuntos lleva Verónica López?", a: "Asuntos jurídicos que requieren análisis, estrategia y criterio profesional, especialmente en el ámbito administrativo, civil, institucional y de asesoramiento preventivo." },
+  { q: "¿Cómo es la primera consulta?", a: "Valoro tu asunto y te presento un presupuesto. Si lo aceptas, el importe de esa consulta se descuenta." },
+  { q: "¿Me atiendes online?", a: "Sí, cuando el asunto lo permite. Si prefieres verme en persona, el despacho está en Altea." },
+  { q: "¿Y si es urgente?", a: `Llámame al ${PHONE_DISPLAY}, ${PHONE_DAYS}, ${PHONE_HOURS}. Si hay una citación, una notificación o un plazo en marcha, dime la fecha en cuanto me llames.` },
+  { q: "¿Qué documentos llevo?", a: "Lo que tengas del asunto: notificaciones, citaciones, resoluciones, contratos o escritos de la otra parte. Si no tienes claro cuáles son, empieza por contarme el caso y te digo qué reunir." },
   { q: "¿Trabaja con particulares, empresas e instituciones?", a: "Sí. El asesoramiento puede dirigirse a particulares, profesionales, empresas, entidades e instituciones que necesiten orientación jurídica especializada." },
   { q: "¿Atiende en Alicante?", a: "Atiende en Alicante y también puede realizar consultas online cuando el asunto lo permita." },
-  { q: "¿Qué diferencia este despacho?", a: "La combinación de experiencia jurídica, trayectoria institucional y visión académica. Esa perspectiva permite analizar cada asunto con profundidad y diseñar estrategias realistas." },
 ];
 
 // ----- Motion primitives -----
@@ -278,13 +280,6 @@ function Index() {
 
       <main>
         <Hero />
-        <TrustStats />
-        <Diagnosis />
-        <Differentiation />
-        <Services />
-        <Method />
-        <About />
-        <HiloLegal />
         <GoogleReviews
           reviews={googleReviewsFor("legal")}
           heading={
@@ -295,7 +290,15 @@ function Index() {
               <Curtain delay={0.1}>mis clientes</Curtain>
             </>
           }
+          invite="¿Has trabajado conmigo? Cuéntalo en Google: tu opinión ayuda a quien está decidiendo."
         />
+        <TrustStats />
+        <Diagnosis />
+        <Differentiation />
+        <Services />
+        <Method />
+        <About />
+        <HiloLegal />
         <ContenidoAutoridad />
         <FAQ />
         <Contact />
@@ -466,37 +469,56 @@ function Hero() {
                 transition={{ duration: 0.9, ease: easeOutExpo, delay: 0.4 }}
                 className="h-[2px] bg-[#C5A566] block"
               />
-              ABOGADA EN ALTEA · BENIDORM · COSTABLANCA
+              ABOGADA EN ALTEA · BENIDORM · COSTA BLANCA
             </div>
           </FadeUp>
 
           <h1 className="text-5xl md:text-7xl font-extrabold leading-[1.02] tracking-tight text-balance">
-            <WordReveal eager block delay={0.1} className="veronica-hero-ochre" text="Derecho con criterio." />
             <span className="block">
-              <WordReveal eager delay={0.235} className="veronica-hero-ochre jch-italic" text="La experiencia" />{" "}
-              <WordReveal eager delay={0.235} text="desde dentro." />
+              <WordReveal eager delay={0.1} text="Abogada en Altea con" />{" "}
+              <WordReveal eager delay={0.2} className="italic" text="20 años de ejercicio" />{" "}
+              <WordReveal eager delay={0.3} text="y experiencia dentro de la Administración." />
             </span>
           </h1>
 
           <FadeUp delay={0.6}>
             <p className="text-xl text-white/70 max-w-xl leading-relaxed">
-              Abogada en ejercicio con trayectoria en puestos de alta dirección en la Administración Pública de la Comunidad Valenciana y profesora asociada de Derecho en la Universidad de Alicante.{"\u00a0"}Conozco la ley porque la enseño, la aplico y he ayudado a redactarla desde la propia institución.
+              Conozco la ley porque la enseño, la aplico y he ayudado a redactarla.{"\u00a0"}Abogada en ejercicio con trayectoria en puestos de alta dirección en la Administración Pública de la Comunidad Valenciana y profesora asociada de Derecho en la Universidad de Alicante.
             </p>
           </FadeUp>
 
           <FadeUp delay={0.75}>
-            <div className="flex flex-wrap justify-center gap-6 pt-2">
-              <motion.a
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                transition={spring}
-                className="rounded-full bg-[#C5A566] text-black px-10 py-5 font-bold uppercase text-xs tracking-widest hover:bg-[#A78C57] transition-colors shadow-xl shadow-[#C5A566]/20"
-                href="#contact"
-              >
-                Cuéntanos tu caso
-              </motion.a>
+            <div data-placement="hero">
+              <div className="flex flex-wrap justify-center gap-4 pt-2">
+                <motion.a
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={spring}
+                  className="rounded-full bg-[#C5A566] text-black px-10 py-5 font-bold uppercase text-xs tracking-widest hover:bg-[#A78C57] transition-colors shadow-xl shadow-[#C5A566]/20"
+                  href="#contact"
+                >
+                  Cuéntame tu caso
+                </motion.a>
+                <motion.a
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={spring}
+                  className="veronica-hero-call inline-flex items-center gap-3 rounded-full border border-[#C5A566] px-10 py-5 font-bold uppercase text-xs tracking-widest transition-colors"
+                  href={PHONE_HREF}
+                  aria-label={`Llamar al ${PHONE_DISPLAY}`}
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+                  </svg>
+                  {PHONE_DISPLAY}
+                </motion.a>
+              </div>
+              <p className="hero-phone hero-phone--center">
+                <span className="hero-phone__hours">
+                  {PHONE_DAYS}, {PHONE_HOURS}
+                </span>
+              </p>
             </div>
-            <HeroPhoneLine center />
           </FadeUp>
         </motion.div>
       </div>
@@ -697,7 +719,7 @@ function Services() {
                         href="#contact"
                         onClick={() => trackEvent("cta_legal", { section: "services", cta: s.title })}
                       >
-                        Cuéntanos tu caso <Icon name="arrow_forward" className="text-base" />
+                        Cuéntame tu caso <Icon name="arrow_forward" className="text-base" />
                       </a>
                     </div>
                   </div>
@@ -1201,7 +1223,7 @@ function Footer() {
             <img src="/hilolegal-logo-white.webp" alt="Logo HiloLegal" loading="lazy" className="h-9 w-auto object-contain" />
             <div className="space-y-2">
               <div className="text-2xl font-black tracking-tighter uppercase">Verónica López</div>
-              <p className="text-gray-500 text-xs tracking-widest uppercase">Abogada · Administrativo · Civil · Institucional</p>
+              <p className="text-gray-500 text-xs tracking-widest uppercase">Abogada · Administrativo · Civil · Familia · Penal · Institucional</p>
             </div>
           </div>
           <div className="flex flex-wrap justify-center gap-10">
@@ -1232,7 +1254,7 @@ function Footer() {
             <Link to="/administracion-fincas" className="hover:text-[#C5A566] transition-colors">Administración de fincas</Link>
           </div>
           <div className="text-center text-[10px] text-gray-600 uppercase tracking-widest">
-            © {new Date().getFullYear()} VERÓNICA LÓPEZ. TODOS LOS DERECHOS RESERVADOS.
+            © {new Date().getFullYear()} HILOLEGAL. TODOS LOS DERECHOS RESERVADOS.
           </div>
         </div>
       </div>

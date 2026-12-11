@@ -31,10 +31,12 @@ export function GoogleReviews({
   reviews,
   heading,
   id = "opiniones",
+  invite,
 }: {
   reviews: GoogleReview[];
   heading: ReactNode;
   id?: string;
+  invite?: string;
 }) {
   const reduce = useReducedMotion();
   const { count, average } = googleReviewsSummary();
@@ -109,6 +111,21 @@ export function GoogleReviews({
             </motion.article>
           ))}
         </div>
+
+        {invite && GOOGLE_WRITE_REVIEW_URL && (
+          <p className="mt-4 text-[var(--jch-muted)] leading-relaxed">
+            {invite}{" "}
+            <a
+              href={GOOGLE_WRITE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[var(--jch-accent-ink)] underline underline-offset-4 hover:text-[var(--jch-ink)] transition-colors"
+            >
+              Deja tu opinión
+              <span className="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+          </p>
+        )}
       </div>
     </section>
   );
