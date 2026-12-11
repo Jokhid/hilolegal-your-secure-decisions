@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { whatsappUrl } from "@/lib/contact";
+import { FormPromise, FormSuccessText, HeaderPhone, HeroPhoneLine } from "@/components/ContactBits";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -121,7 +123,7 @@ export const Route = createFileRoute("/")({
 const PHONE_DISPLAY = "647 50 60 40";
 const PHONE_TEL = "+34647506040";
 const EMAIL = "info@hilolegal.es";
-const WHATSAPP = "https://wa.me/34647506040";
+const WHATSAPP = whatsappUrl();
 
 const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 const spring = { type: "spring" as const, stiffness: 90, damping: 20, mass: 0.9 };
@@ -264,6 +266,7 @@ const areas = [
     kicker: "Comprar con seguridad.",
     text: "Estudiamos tu situación, analizamos la viabilidad y te acompañamos durante el proceso hipotecario.",
     tags: "ING · ABANCA",
+    note: "Primer análisis gratuito. José Carlos cobra de las entidades, nunca del cliente.",
     cta: "Estudiar mi hipoteca",
     href: "/josecarlos#financiar",
     art: "/hipotecas.webp",
@@ -276,6 +279,7 @@ const areas = [
     kicker: "Proteger hoy. Planificar mañana.",
     text: "Analizamos ingresos, ahorro, protección y objetivos para construir una estrategia financiera adaptada a tu vida.",
     tags: "Nationale-Nederlanden · Ahorro · Inversión · Pensiones",
+    note: "Primer análisis gratuito. En seguros, José Carlos cobra de las entidades, nunca del cliente.",
     cta: "Planificar mi patrimonio",
     href: "/josecarlos#planificar",
     art: "/patrimonial.webp",
@@ -505,6 +509,7 @@ function Header() {
             <span className="home-header__toggle-wrap hidden sm:inline-flex">
               <ThemeToggle />
             </span>
+            <HeaderPhone tone="home" />
             <motion.a
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
@@ -673,6 +678,7 @@ function Hero() {
           </a>
         </FadeUp>
       </div>
+      <HeroPhoneLine flow />
 
       <FadeUp eager delay={0.85} className="hero-photo__trust-wrap">
         <ul className="hero-photo__trust">
@@ -747,6 +753,7 @@ function Areas() {
                   ) : (
                     a.tags && <p className="portal-card__tags">{a.tags}</p>
                   )}
+                  {"note" in a && a.note && <p className="portal-card__note">{a.note}</p>}
                   <span className="portal-card__cta">
                     <span aria-hidden="true" />
                     {a.cta}
@@ -1092,7 +1099,7 @@ function Contact() {
   const [form, setForm] = useState({
     name: "",
     phone: "",
-    topic: "Consulta jurídica general",
+    topic: "No lo tengo claro",
     message: "",
   });
   const startedRef = useRef(false);
@@ -1128,7 +1135,7 @@ function Contact() {
       });
       setStatus("ok");
       trackEvent("contact_submit");
-      setForm({ name: "", phone: "", topic: "Consulta jurídica general", message: "" });
+      setForm({ name: "", phone: "", topic: "No lo tengo claro", message: "" });
       setAccepted(false);
     } catch (err) {
       setStatus("error");
@@ -1218,7 +1225,7 @@ function Contact() {
             </div>
             <div className="space-y-2">
               <label htmlFor="field-topic" className="text-[10px] font-medium uppercase tracking-[0.2em]">
-                Especialidad requerida
+                ¿Con qué te ayudamos?
               </label>
               <select
                 id="field-topic"
@@ -1226,11 +1233,11 @@ function Contact() {
                 onChange={onChange("topic")}
                 className="w-full bg-transparent border-0 border-b border-white/20 px-0 py-3 focus:outline-none focus:border-[color:var(--jch-accent)] transition-colors"
               >
-                <option>Consulta jurídica general</option>
-                <option>Asesoramiento Financiero</option>
-                <option>Hipotecas</option>
-                <option>Administración de Fincas</option>
-                <option>Otra consulta</option>
+                <option>Un asunto legal</option>
+                <option>Una hipoteca</option>
+                <option>Ahorro, seguros o jubilación</option>
+                <option>Mi comunidad de propietarios</option>
+                <option>No lo tengo claro</option>
               </select>
             </div>
             <div className="space-y-2">
@@ -1238,7 +1245,7 @@ function Contact() {
               <textarea
                 id="field-mensaje"
                 rows={4}
-                placeholder="Cuéntanos tu situación"
+                placeholder="Con dos líneas basta: qué ha pasado y si hay algún plazo"
                 value={form.message}
                 onChange={onChange("message")}
                 className="w-full bg-transparent border-0 border-b border-white/20 px-0 py-3 focus:outline-none focus:border-[color:var(--jch-accent)] transition-colors"
@@ -1268,6 +1275,7 @@ function Contact() {
               </span>
             </label>
 
+            <FormPromise voice="nosotros" className="form-promise--inherit" />
             <button
               type="submit"
               disabled={status === "sending"}
@@ -1280,12 +1288,12 @@ function Contact() {
                 ? "Enviando…"
                 : status === "ok"
                   ? "¡Enviado!"
-                  : "Enviar consulta"}
+                  : "Quiero que me llaméis"}
             </button>
 
             {status === "ok" && (
               <p className="text-sm uppercase tracking-widest opacity-80">
-                Gracias. Te contactaremos en menos de 24 horas laborables.
+                <FormSuccessText voice="nosotros" />
               </p>
             )}
             {status === "error" && (

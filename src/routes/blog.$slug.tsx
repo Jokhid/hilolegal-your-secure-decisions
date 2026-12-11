@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { HeaderPhone } from "@/components/ContactBits";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ArticleSources } from "@/components/ArticleSources";
 import { blogPosts, findPost, SERVICE_META } from "@/lib/blogPosts";
@@ -256,6 +257,7 @@ function BlogPostPage() {
             >
               ← Blog
             </Link>
+            <HeaderPhone tone="light" />
             <a
               href="https://wa.me/34647506040"
               target="_blank"

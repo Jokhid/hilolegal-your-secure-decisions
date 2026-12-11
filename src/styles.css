@@ -3208,3 +3208,169 @@ main > section:first-child > div > .group {
   line-height: 1;
   color: var(--jch-ink);
 }
+
+/* ---------- Contacto rápido (auditoría de captación) ---------- */
+
+/* Barra fija inferior, solo en móvil: llamar, WhatsApp y que te llamen. */
+.mobile-contact-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9990;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+  background: var(--jch-surface);
+  border-top: 1px solid var(--jch-line);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.14);
+  transition: transform 250ms ease;
+}
+.mobile-contact-bar--hidden { transform: translateY(100%); }
+.mobile-contact-bar__btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 1px solid #C5A566;
+  border-radius: 9999px;
+  color: var(--jch-ink);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.mobile-contact-bar__btn--primary { background: #C5A566; color: #1a1a1a; }
+.mobile-contact-bar__btn:active { opacity: 0.8; }
+@media (max-width: 340px) {
+  .mobile-contact-bar__btn svg { display: none; }
+}
+/* Que la barra no tape el final de la página. */
+@media (max-width: 767px) {
+  body { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
+}
+@media print {
+  .mobile-contact-bar { display: none !important; }
+  body { padding-bottom: 0 !important; }
+}
+
+/* Teléfono bajo el botón principal del héroe. */
+.hero-phone {
+  margin: 1.5rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: #f3f0ea !important;
+}
+.hero-phone a {
+  color: #ffffff;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: #C5A566;
+  text-underline-offset: 4px;
+}
+.hero-phone a:hover { color: #C5A566; }
+.hero-phone__hours { font-size: 0.8125rem; opacity: 0.88; }
+
+/* Portada: el héroe es un collage sobre la foto en escritorio, así que la
+   línea solo se muestra en móvil, en el flujo normal bajo los botones. */
+.hero-phone--flow {
+  margin: 0;
+  padding: 0 1.25rem;
+  color: var(--jch-ink) !important;
+}
+.hero-phone--flow a { color: var(--jch-ink); text-decoration-color: #C5A566; }
+.hero-phone--flow a:hover { color: var(--jch-accent-ink); }
+@media (min-width: 1024px) {
+  .hero-phone--flow { display: none; }
+}
+
+/* Teléfono de la cabecera de escritorio. */
+.header-phone {
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: color 200ms ease;
+}
+.header-phone--dark { color: #f3f0ea !important; }
+.header-phone--dark:hover { color: var(--jch-accent) !important; }
+.header-phone--home { color: #1a1a1a; transition: color 300ms ease; }
+.header-phone--home:hover { color: #8a6a26; }
+.home-header--scrolled .header-phone--home { color: #f3f0ea; }
+.home-header--scrolled .header-phone--home:hover { color: #c5a566; }
+
+/* Aviso sobre el botón de enviar. */
+.form-promise {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--jch-muted);
+}
+
+.hero-phone--center { align-items: center; text-align: center; }
+
+/* Bajo la frase del héroe de José Carlos: lo gratuito y cómo cobra. */
+.hero-note {
+  margin: 1.5rem 0 0;
+  padding-left: 0.85rem;
+  border-left: 2px solid #C5A566;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #ffffff !important;
+}
+
+/* Nota de las tarjetas de Hipotecas y Patrimonio de la portada. */
+.portal-card__note {
+  margin: -0.75rem 0 1.25rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid #C5A566;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #ffffff !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* El aviso se pega al botón de enviar, no a la casilla de privacidad. */
+.form-promise { margin-top: -1rem; margin-bottom: 1.5rem; }
+.form-promise--inherit { color: inherit; opacity: 0.8; }
+
+/* Teléfono en las cabeceras del blog. */
+.header-phone--light { color: #1a1a1a; }
+.header-phone--light:hover { color: #8a6a26; }
+.header-phone--theme { color: var(--jch-ink); }
+.header-phone--theme:hover { color: var(--jch-accent-ink); }
+
+/* Las utilidades de Tailwind van en una capa y pierden contra este CSS, así
+   que el "solo móvil" de la barra se declara aquí. */
+@media (min-width: 768px) {
+  .mobile-contact-bar { display: none; }
+}
+
+/* Títulos de los héroes de las subpáginas: antes ocupaban de 4 a 6 líneas a
+   87–99 px y el primer botón quedaba fuera de la primera pantalla en un
+   portátil. Más pequeños, el botón y el teléfono se ven sin hacer scroll. */
+@media (min-width: 768px) {
+  .hero-bg-section h1 { font-size: clamp(2.25rem, 3.6vw, 3.75rem) !important; }
+}
+
+.hero-note + .hero-phone { margin-top: 1rem; }
+
+/* Menos aire entre el rótulo, el titular, la frase y los botones del héroe en
+   escritorio, para que el botón y el teléfono entren en la primera pantalla. */
+@media (min-width: 768px) {
+  .hero-bg-section .space-y-10 > :not(:last-child) { margin-bottom: 1.5rem; }
+}

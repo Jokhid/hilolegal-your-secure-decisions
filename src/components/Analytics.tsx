@@ -56,6 +56,8 @@ const WHATSAPP_HOSTS = new Set([
 // ventana del chat o la sección con id. El "dónde" por página ya lo da GA4.
 function placementOf(el: Element): string {
   if (el.closest("[role='dialog']")) return "chat";
+  const marked = el.closest("[data-placement]");
+  if (marked) return marked.getAttribute("data-placement") || "otro";
   if (el.closest("header, nav")) return "cabecera";
   if (el.closest("footer")) return "pie";
   const section = el.closest("section[id]");

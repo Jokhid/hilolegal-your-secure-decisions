@@ -68,7 +68,7 @@ export function CookieBanner() {
         onClick={() => setShow(true)}
         aria-label="Configurar cookies"
         title="Configurar cookies"
-        className="cookie-reopen fixed bottom-6 left-6 z-[9997] flex h-10 w-10 items-center justify-center rounded-full shadow-lg transition-colors"
+        className="cookie-reopen fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-4 z-[9997] flex h-10 w-10 md:bottom-6 md:left-6 items-center justify-center rounded-full shadow-lg transition-colors"
       >
         <Cookie className="h-[18px] w-[18px]" aria-hidden="true" />
       </button>

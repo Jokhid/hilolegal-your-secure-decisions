@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { whatsappUrl } from "@/lib/contact";
+import { FormPromise, FormSuccessText, HeaderPhone, HeroPhoneLine } from "@/components/ContactBits";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { useRef, useState } from "react";
@@ -134,7 +136,7 @@ export const Route = createFileRoute("/veronica")({
 
 const EMAIL = "veronicalopez@hilolegal.es";
 const PHONE_DISPLAY = "647 50 60 40";
-const WHATSAPP = "https://wa.me/34647506040";
+const WHATSAPP = whatsappUrl();
 
 // Photos in /public — use the optimized .webp versions (the .png originals
 // are 1-3MB each; the .webp copies are already generated and 10-20x lighter)
@@ -360,6 +362,7 @@ function Header() {
             <Link to="/" className="header-back-link hidden md:inline-block">
               ← Volver al inicio
             </Link>
+            <HeaderPhone />
             <motion.a
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
@@ -493,6 +496,7 @@ function Hero() {
                 Cuéntanos tu caso
               </motion.a>
             </div>
+            <HeroPhoneLine center />
           </FadeUp>
         </motion.div>
       </div>
@@ -1039,6 +1043,11 @@ function Contact() {
               Si necesitas asesoramiento jurídico, rellena el formulario y explica brevemente tu situación. Revisaremos la información inicial y contactaremos contigo para valorar los siguientes pasos.
             </p>
           </FadeUp>
+          <FadeUp delay={0.15}>
+            <p className="text-base leading-relaxed text-[var(--jch-muted)]">
+              En la primera consulta valoro tu asunto y te doy un presupuesto. Si lo aceptas, esa consulta se descuenta.
+            </p>
+          </FadeUp>
           <div className="space-y-10 pt-10 border-t border-[var(--jch-line)]">
             {[
               { i: "call", label: "Teléfono", v: PHONE_DISPLAY, href: `tel:+34${PHONE_DISPLAY.replace(/\s/g, "")}` },
@@ -1099,6 +1108,9 @@ function Contact() {
                 className="w-full bg-transparent border-0 border-b border-[var(--jch-line-strong)] px-0 py-4 focus:ring-0 focus:border-[#C5A566] transition-colors outline-none"
               >
                 <option>Consulta jurídica general</option>
+                <option>Familia y herencias</option>
+                <option>Penal</option>
+                <option>Inmobiliario y comunidades</option>
                 <option>Derecho administrativo</option>
                 <option>Derecho civil</option>
                 <option>Asesoramiento a empresas</option>
@@ -1111,7 +1123,7 @@ function Contact() {
               <textarea
                 id="vl-message"
                 rows={4}
-                placeholder="Explica brevemente tu situación"
+                placeholder="Con dos líneas basta: qué ha pasado y si hay algún plazo"
                 value={form.message}
                 onChange={onChange("message")}
                 className="w-full bg-transparent border-0 border-b border-[var(--jch-line-strong)] px-0 py-4 focus:ring-0 focus:border-[#C5A566] transition-colors outline-none placeholder:text-[var(--jch-dim)]"
@@ -1141,6 +1153,7 @@ function Contact() {
               </span>
             </label>
 
+            <FormPromise voice="yo" />
             <motion.button
               type="submit"
               disabled={status === "sending"}
@@ -1150,7 +1163,7 @@ function Contact() {
               style={{ color: "#1a1a1a" }}
               className="rounded-full inline-block text-center w-full bg-[#C5A566] py-6 font-black uppercase text-xs tracking-[0.3em] hover:bg-[#A78C57] transition-colors shadow-2xl shadow-[#C5A566]/20 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {status === "sending" ? "Enviando…" : "Enviar consulta"}
+              {status === "sending" ? "Enviando…" : "Enviar y que me llame Verónica"}
             </motion.button>
 
 
@@ -1160,7 +1173,7 @@ function Contact() {
                 animate={{ opacity: 1, y: 0 }}
                 className="text-sm text-[var(--jch-ink)] font-bold uppercase tracking-widest"
               >
-                Gracias. Hemos recibido tu consulta y contactaremos contigo a la mayor brevedad.
+                <FormSuccessText voice="yo" />
               </motion.p>
             )}
             {status === "error" && (

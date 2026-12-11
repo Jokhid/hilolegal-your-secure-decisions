@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
+import { whatsappUrl } from "@/lib/contact";
+import { FormPromise, FormSuccessText, HeaderPhone, HeroPhoneLine } from "@/components/ContactBits";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
@@ -148,7 +150,7 @@ export const Route = createFileRoute("/josecarlos")({
 
 const EMAIL = "josecarlos@hilolegal.es";
 const PHONE_DISPLAY = "647 50 60 40";
-const WHATSAPP = "https://wa.me/34647506040";
+const WHATSAPP = whatsappUrl();
 
 // Photos in /public
 const IMG = (n: number) => `/${n}.webp`;
@@ -474,6 +476,7 @@ function Header() {
             <Link to="/" className="header-back-link hidden xl:inline-block">
               ← Volver al inicio
             </Link>
+            <HeaderPhone />
             <motion.a
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
@@ -625,6 +628,10 @@ function Hero({ onSelectIntent }: { onSelectIntent: SetIntent }) {
                 Estudiar mi hipoteca
               </a>
             </div>
+            <p className="hero-note">
+                Primer análisis gratuito. En hipotecas y seguros, cobro de las entidades, nunca de ti.
+              </p>
+              <HeroPhoneLine />
           </FadeUp>
         </motion.div>
       </div>
@@ -1616,7 +1623,7 @@ function ContactForm({ intent }: { intent: IntentKey }) {
         <textarea
           id="jc-message"
           rows={4}
-          placeholder="Cuéntanos tu situación"
+          placeholder="Con dos líneas basta: qué quieres conseguir y si hay algún plazo"
           value={form.message}
           onChange={onChange("message")}
           className="w-full bg-transparent border-0 border-b border-[var(--jch-line)] px-0 py-4 focus:ring-0 focus:border-[#C5A566] transition-colors outline-none placeholder:text-[var(--jch-dim)]"
@@ -1640,6 +1647,7 @@ function ContactForm({ intent }: { intent: IntentKey }) {
         </span>
       </label>
 
+      <FormPromise voice="yo" />
       <motion.button
         whileHover={{ scale: status === "sending" ? 1 : 1.02 }}
         whileTap={{ scale: status === "sending" ? 1 : 0.98 }}
@@ -1658,7 +1666,7 @@ function ContactForm({ intent }: { intent: IntentKey }) {
           animate={{ opacity: 1, y: 0 }}
           className="text-sm text-[var(--jch-ink)] font-bold uppercase tracking-widest"
         >
-          Gracias. Te contactaré en menos de 24 horas laborables.
+          <FormSuccessText voice="yo" />
         </motion.p>
       )}
       {status === "error" && (

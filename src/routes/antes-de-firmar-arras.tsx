@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { FormPromise, FormSuccessText, HeaderPhone, HeroPhoneLine } from "@/components/ContactBits";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -201,6 +202,7 @@ function Header() {
             <Link to="/veronica" className="header-back-link hidden md:inline-block">
               ← Verónica López
             </Link>
+            <HeaderPhone />
             <motion.a
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
@@ -493,7 +495,7 @@ function Checklist() {
           su children solo se muestra en @media print). */}
       <div className="max-w-[900px] mx-auto px-6 mt-10">
         <FadeUp>
-          <ReportDownload topic="Checklist antes de firmar las arras">
+          <ReportDownload topic="Checklist antes de firmar las arras" reviewer="Verónica">
             <div style={{ fontFamily: "Inter, ui-sans-serif, sans-serif", padding: "2rem", maxWidth: "800px", color: "#1a1a1a" }}>
               <h1 style={{ fontSize: "1.6rem", fontWeight: 800, marginBottom: ".25rem" }}>Antes de firmar las arras</h1>
               <p style={{ color: "#4A4A4A", marginBottom: "2rem" }}>HiloLegal · Abogacía, hipotecas y patrimonio · Altea · {new Date().toLocaleDateString("es-ES")}</p>
@@ -740,6 +742,7 @@ function LeadForm() {
           <a href="/privacidad.html" target="_blank" rel="noopener noreferrer" className="text-[var(--jch-accent-ink)] underline hover:no-underline">política de privacidad</a>.
         </span>
       </label>
+      <FormPromise voice="yo" />
       <motion.button
         whileHover={{ scale: status === "sending" ? 1 : 1.02 }}
         whileTap={{ scale: status === "sending" ? 1 : 0.98 }}
@@ -749,11 +752,11 @@ function LeadForm() {
         style={{ color: "#1a1a1a" }}
         className="rounded-full w-full bg-[#C5A566] py-6 font-black uppercase text-xs tracking-[0.3em] hover:bg-[#A78C57] transition-colors shadow-2xl shadow-[#C5A566]/20 disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {status === "sending" ? "Enviando…" : status === "ok" ? "¡Enviado!" : "Solicitar revisión"}
+        {status === "sending" ? "Enviando…" : status === "ok" ? "¡Enviado!" : "Revisar mi contrato con Verónica"}
       </motion.button>
       {status === "ok" && (
         <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-sm text-[var(--jch-ink)] font-bold uppercase tracking-widest">
-          Gracias. Te contactaré en menos de 24 horas laborables.
+          <FormSuccessText voice="yo" />
         </motion.p>
       )}
       {status === "error" && (

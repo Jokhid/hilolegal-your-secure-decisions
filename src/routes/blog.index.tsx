@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { HeaderPhone } from "@/components/ContactBits";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { blogPosts, topicOf, TOPIC_LABEL, type BlogTopic } from "@/lib/blogPosts";
@@ -92,6 +93,7 @@ function BlogIndex() {
             <Link to="/" className="blog-editorial__back hidden sm:inline-block">
               ← Volver al inicio
             </Link>
+            <HeaderPhone tone="theme" />
             <a
               href={WHATSAPP}
               target="_blank"

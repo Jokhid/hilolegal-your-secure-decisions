@@ -105,7 +105,7 @@ export function ChatWidget() {
         type="button"
         aria-label={isOpen ? "Cerrar chat" : "Abrir chat con HiloLegal"}
         onClick={() => (isOpen ? setIsOpen(false) : openWidget())}
-        className="fixed bottom-6 right-6 z-[9998] flex h-14 w-14 items-center justify-center rounded-full bg-[#C5A566] text-black shadow-xl transition-colors hover:bg-[#A78C57]"
+        className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-[9998] flex h-14 w-14 md:bottom-6 md:right-6 items-center justify-center rounded-full bg-[#C5A566] text-black shadow-xl transition-colors hover:bg-[#A78C57]"
       >
         {isOpen ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
       </button>

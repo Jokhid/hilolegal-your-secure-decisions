@@ -9,7 +9,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  *  Captura el lead (solo email) y lanza el diálogo de impresión del
  *  navegador — el informe visible en PDF es el contenido de `children`,
  *  que solo se muestra en @media print (ver .print-report en styles.css). */
-export function ReportDownload({ topic, children }: { topic: string; children: React.ReactNode }) {
+export function ReportDownload({ topic, children, reviewer = "José Carlos" }: { topic: string; children: React.ReactNode; reviewer?: string }) {
   const submit = useServerFn(submitDownloadLead);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
@@ -35,7 +35,7 @@ export function ReportDownload({ topic, children }: { topic: string; children: R
       <div className="no-print border border-[var(--jch-line)] bg-[var(--jch-surface)] p-8 md:p-10">
         <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--jch-dim)] mb-2">Descargar informe</p>
         <p className="text-sm text-[var(--jch-muted)] mb-6">
-          Recibe estos resultados en PDF. Solo necesitamos tu email.
+          Descarga tu informe en PDF. Déjanos tu email y {reviewer} te escribe por si quieres revisarlo.
         </p>
         <input
           ref={honeypotRef}

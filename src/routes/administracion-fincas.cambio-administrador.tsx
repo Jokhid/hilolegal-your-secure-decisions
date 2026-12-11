@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { FormPromise, FormSuccessText, HeaderPhone, HeroPhoneLine } from "@/components/ContactBits";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -197,6 +198,7 @@ function Header() {
             <Link to="/administracion-fincas" className="header-back-link hidden md:inline-block">
               ← Administración de Fincas
             </Link>
+            <HeaderPhone />
             <motion.a
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
@@ -290,6 +292,7 @@ function Hero() {
               </motion.a>
               <a href="#como-se-hace" className="btn-ghost">Ver cómo se hace</a>
             </div>
+            <HeroPhoneLine />
           </FadeUp>
         </div>
       </div>
@@ -521,6 +524,7 @@ function LeadForm() {
           <a href="/privacidad.html" target="_blank" rel="noopener noreferrer" className="text-[var(--jch-accent-ink)] underline hover:no-underline">política de privacidad</a>.
         </span>
       </label>
+      <FormPromise voice="yo" />
       <motion.button
         whileHover={{ scale: status === "sending" ? 1 : 1.02 }}
         whileTap={{ scale: status === "sending" ? 1 : 0.98 }}
@@ -530,11 +534,11 @@ function LeadForm() {
         style={{ color: "#1a1a1a" }}
         className="rounded-full w-full bg-[#C5A566] py-6 font-black uppercase text-xs tracking-[0.3em] hover:bg-[#A78C57] transition-colors shadow-2xl shadow-[#C5A566]/20 disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {status === "sending" ? "Enviando…" : status === "ok" ? "¡Enviado!" : "Solicitar propuesta"}
+        {status === "sending" ? "Enviando…" : status === "ok" ? "¡Enviado!" : "Pedir presupuesto para mi comunidad"}
       </motion.button>
       {status === "ok" && (
         <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-sm text-[var(--jch-ink)] font-bold uppercase tracking-widest">
-          Gracias. Te contactaré en menos de 24 horas laborables.
+          <FormSuccessText voice="yo" />
         </motion.p>
       )}
       {status === "error" && (

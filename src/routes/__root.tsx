@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CookieBanner } from "../components/CookieBanner";
 import { ChatWidget } from "../components/ChatWidget";
 import { Analytics } from "../components/Analytics";
+import { MobileContactBar } from "../components/MobileContactBar";
 
 function NotFoundComponent() {
   return (
@@ -210,6 +211,7 @@ function RootComponent() {
       <Outlet />
       <CookieBanner />
       <ChatWidget />
+      <MobileContactBar />
       <Analytics />
     </QueryClientProvider>
   );
