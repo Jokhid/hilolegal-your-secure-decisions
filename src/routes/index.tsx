@@ -469,10 +469,11 @@ function Header() {
         <nav className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-5">
           <a href="/" className="group flex items-center gap-3">
             {/* 3 imágenes, visibilidad elegida por CSS (ver .home-header__logo--*
-                en styles.css) en vez de por JS: apilada en negro mientras no hay
-                scroll; sobre la píldora, blanca en tema claro y negra (con el
-                punto en ocre) en tema oscuro — para que la píldora siga
-                destacando sobre lo que tenga detrás en cualquier tema. */}
+                en styles.css) en vez de por JS. Es siempre el mismo logo apilado
+                (marca arriba, "HiloLegal" debajo): en negro mientras no hay
+                scroll; sobre la píldora, en blanco en tema claro (píldora
+                oscura) y en negro en tema oscuro (píldora blanca). El punto
+                ocre se mantiene en todas las variantes. */}
             <motion.img
               src="/hilolegal-logo-stacked-black.webp"
               alt="Logo HiloLegal"
@@ -481,16 +482,16 @@ function Header() {
               transition={spring}
             />
             <motion.img
-              src="/hilolegal-logo-white.webp"
+              src="/hilolegal-logo-stacked-white.webp"
               alt="Logo HiloLegal"
-              className="home-header__logo home-header__logo--postscroll-ondark w-auto object-contain h-[43.2px]"
+              className="home-header__logo home-header__logo--postscroll-ondark w-auto object-contain h-[57.6px]"
               whileHover={{ rotate: -2, scale: 1.05 }}
               transition={spring}
             />
             <motion.img
-              src="/hilolegal-logo-black.webp"
+              src="/hilolegal-logo-stacked-black.webp"
               alt="Logo HiloLegal"
-              className="home-header__logo home-header__logo--postscroll-onwhite w-auto object-contain h-[43.2px]"
+              className="home-header__logo home-header__logo--postscroll-onwhite w-auto object-contain h-[57.6px]"
               whileHover={{ rotate: -2, scale: 1.05 }}
               transition={spring}
             />

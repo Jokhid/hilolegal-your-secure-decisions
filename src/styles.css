@@ -3311,6 +3311,9 @@ main > section:first-child > div > .group {
 .header-phone--home:hover { color: #8a6a26; }
 .home-header--scrolled .header-phone--home { color: #f3f0ea; }
 .home-header--scrolled .header-phone--home:hover { color: #c5a566; }
+/* Tema oscuro: la píldora pasa a blanca, así que el teléfono vuelve a oscuro. */
+:root:not([data-theme="light"]) .home-header--scrolled .header-phone--home { color: #1a1a1a; }
+:root:not([data-theme="light"]) .home-header--scrolled .header-phone--home:hover { color: #8a6a26; }
 
 /* Aviso sobre el botón de enviar. */
 .form-promise {
