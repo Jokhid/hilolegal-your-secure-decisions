@@ -84,7 +84,7 @@ export const Route = createFileRoute("/josecarlos")({
               description:
                 "Hipotecas y planificación patrimonial para familias y autónomos en Altea, Benidorm y Alicante. Financiación, protección, ahorro y jubilación con criterio, antes de elegir producto.",
               priceRange: "€€",
-              openingHours: "Mo-Fr 09:00-19:00",
+              openingHours: ["Mo-Fr 08:30-14:00", "Mo-Fr 17:00-20:00"],
               // Ficha real de HiloLegal (no la personal de José Carlos, que
               // sigue en el sameAs del Person de más arriba). hasMap no es
               // una afirmación de identidad como sameAs, solo un enlace
@@ -1658,7 +1658,7 @@ function ContactForm({ intent }: { intent: IntentKey }) {
           animate={{ opacity: 1, y: 0 }}
           className="text-sm text-[var(--jch-ink)] font-bold uppercase tracking-widest"
         >
-          Gracias. Te contactaré en menos de 24h.
+          Gracias. Te contactaré en menos de 24 horas laborables.
         </motion.p>
       )}
       {status === "error" && (

@@ -777,7 +777,7 @@ function LeadForm() {
       </motion.button>
       {status === "ok" && (
         <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-sm text-[var(--jch-ink)] font-bold uppercase tracking-widest">
-          Gracias. Te contactaré en menos de 24h.
+          Gracias. Te contactaré en menos de 24 horas laborables.
         </motion.p>
       )}
       {status === "error" && (

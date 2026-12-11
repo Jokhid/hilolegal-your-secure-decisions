@@ -63,7 +63,7 @@ export const Route = createFileRoute("/")({
           // la de administración de fincas, mientras que la de José Carlos
           // (FinancialService en /josecarlos) ya los tenía los tres.
           image: "https://www.hilolegal.es/fotoalteadespachohorizontal.webp",
-          openingHours: "Mo-Fr 09:00-19:00",
+          openingHours: ["Mo-Fr 08:30-14:00", "Mo-Fr 17:00-20:00"],
           // Perfiles corporativos reales de HiloLegal (no personales de
           // José Carlos ni de Verónica). El antiguo enlace de Google aquí
           // usado ("GlqwXv7lO958pDPDS") resultó ser, verificado navegando
@@ -1285,7 +1285,7 @@ function Contact() {
 
             {status === "ok" && (
               <p className="text-sm uppercase tracking-widest opacity-80">
-                Gracias. Te contactaremos en menos de 24h.
+                Gracias. Te contactaremos en menos de 24 horas laborables.
               </p>
             )}
             {status === "error" && (

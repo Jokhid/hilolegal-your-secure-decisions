@@ -60,7 +60,7 @@ export const Route = createFileRoute("/administracion-fincas/")({
               // Misma foto ya usada como og:image de esta página. Sin
               // priceRange a petición expresa del cliente.
               image: "https://www.hilolegal.es/fotoalteadespachohorizontal.webp",
-              openingHours: "Mo-Fr 09:00-19:00",
+              openingHours: ["Mo-Fr 08:30-14:00", "Mo-Fr 17:00-20:00"],
               // Sin sameAs: esta ficha llevaba los mismos perfiles
               // corporativos de HiloLegal (Facebook, LinkedIn, Google
               // Business) que ya declara el LegalService de la home, bajo
@@ -77,7 +77,6 @@ export const Route = createFileRoute("/administracion-fincas/")({
               areaServed: [
                 { "@type": "City", name: "Altea" },
                 { "@type": "City", name: "Benidorm" },
-                { "@type": "City", name: "Alicante" },
                 { "@type": "AdministrativeArea", name: "Marina Baixa" },
                 { "@type": "AdministrativeArea", name: "Costa Blanca" },
               ],
@@ -98,7 +97,7 @@ export const Route = createFileRoute("/administracion-fincas/")({
                 { "@type": "Question", name: "¿Cómo se gestiona el cambio de administrador?", acceptedAnswer: { "@type": "Answer", text: "Se coordina con el administrador saliente el traspaso de documentación, cuentas y contratos en curso, para que la comunidad no note ninguna interrupción en el servicio." } },
                 { "@type": "Question", name: "¿Qué pasa con los propietarios que no pagan sus cuotas?", acceptedAnswer: { "@type": "Answer", text: "Se aplica un protocolo de seguimiento y reclamación ordenada, con comunicación constante a la presidencia y, cuando es necesario, coordinación con asesoría legal." } },
                 { "@type": "Question", name: "¿Ofrecéis un portal o app para los propietarios?", acceptedAnswer: { "@type": "Answer", text: "Sí. Los propietarios pueden consultar cuentas, actas y documentación de la comunidad, y seguir el estado de las incidencias abiertas." } },
-                { "@type": "Question", name: "¿En qué zonas trabajáis?", acceptedAnswer: { "@type": "Answer", text: "Altea, Benidorm, Alicante, L'Alfàs del Pi, Calpe y el resto de la Marina Baixa y Costa Blanca." } },
+                { "@type": "Question", name: "¿En qué zonas trabajáis?", acceptedAnswer: { "@type": "Answer", text: "Altea, Benidorm, L'Alfàs del Pi y el resto de la Marina Baixa y Costa Blanca." } },
                 { "@type": "Question", name: "Ya tenemos administrador, ¿podemos cambiar en cualquier momento?", acceptedAnswer: { "@type": "Answer", text: "El cambio se acuerda en junta de propietarios. Se explica el procedimiento y los plazos concretos según la situación de cada comunidad antes de dar cualquier paso." } },
               ],
             },
@@ -872,7 +871,7 @@ function AmbitoGeografico() {
           </FadeUp>
           <FadeUp delay={0.2}>
             <p className="position-block__highlight">
-              Altea · Benidorm · Alicante · L'Alfàs del Pi · Calpe · Marina Baixa · Costa Blanca
+              Altea · Benidorm · L'Alfàs del Pi · Marina Baixa · Costa Blanca
             </p>
           </FadeUp>
         </div>
@@ -1091,7 +1090,7 @@ function PropertyLeadForm() {
           animate={{ opacity: 1, y: 0 }}
           className="text-sm text-[var(--jch-ink)] font-bold uppercase tracking-widest"
         >
-          Gracias. Te contactaré en menos de 24h.
+          Gracias. Te contactaré en menos de 24 horas laborables.
         </motion.p>
       )}
       {status === "error" && (
@@ -1158,7 +1157,7 @@ const faqs = [
   },
   {
     q: "¿En qué zonas trabajáis?",
-    a: "Altea, Benidorm, Alicante, L'Alfàs del Pi, Calpe y el resto de la Marina Baixa y Costa Blanca.",
+    a: "Altea, Benidorm, L'Alfàs del Pi y el resto de la Marina Baixa y Costa Blanca.",
   },
   {
     q: "Ya tenemos administrador, ¿podemos cambiar en cualquier momento?",

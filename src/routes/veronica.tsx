@@ -77,7 +77,7 @@ export const Route = createFileRoute("/veronica")({
               // Misma foto ya usada como og:image de esta página. Sin
               // priceRange a petición expresa del cliente.
               image: "https://www.hilolegal.es/VERODERECHA.webp",
-              openingHours: "Mo-Fr 09:00-19:00",
+              openingHours: ["Mo-Fr 08:30-14:00", "Mo-Fr 17:00-20:00"],
               // Sin sameAs: antes llevaba los perfiles corporativos de
               // HiloLegal (Facebook, LinkedIn, Google Business), los mismos
               // que ya declara el LegalService de la home — dos entidades
